@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: Poppins;
+    background: #05010a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: move 80s linear infinite;
+    z-index: -2;
+}
+
+@keyframes move {
+    from {transform: translateY(0);}
+    to {transform: translateY(-1000px);}
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: #ff4f81;
+    animation: fade 2s ease;
+}
+
+@keyframes fade {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+.hero p {
+    max-width: 600px;
+    opacity: 0.8;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4f81;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+/* SECTIONS */
+section {
+    padding: 80px 10%;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    backdrop-filter: blur(10px);
+}
+
+/* TYPEWRITER */
+#text {
+    font-size: 1.3rem;
+    border-right: 2px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* PROPOSAL */
+.proposal {
+    text-align: center;
+}
+
+.big {
+    font-size: 3rem;
+    color: #ff4f81;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 10px #ff4f81;}
+    to {text-shadow: 0 0 40px #ff4f81;}
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    color: #ff4f81;
+    animation: float 6s linear;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: red;
+    top: 0;
+    animation: fall 3s linear;
+}
+
+@keyframes fall {
+    to {transform: translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- MUSIC (add your own file here) -->
+<audio id="music" loop>
+    <source src="maula.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Hi My Love ❤️</h1>
+    <p id="text"></p>
+    <button class="btn" onclick="start()">Enter My Heart 💖</button>
+</div>
+
+<!-- STORY -->
+<section>
+    <h2>Our Story ✨</h2>
+    <div class="card">You came into my life like a beautiful dream.</div>
+    <div class="card">Every moment with you feels special.</div>
+</section>
+
+<!-- LOVE MESSAGE -->
+<section>
+    <h2>A Message 💌</h2>
+    <div class="card">
+        I don’t know how to explain it…  
+        but my heart feels calm when I think of you ❤️
+    </div>
+</section>
+
+<!-- PROPOSAL -->
+<section class="proposal">
+    <h1 class="big">Will You Be Mine? ❤️</h1>
+
+    <button class="btn" onclick="yes()">YES 💍</button>
+    <button class="btn" onclick="no()">NO 💔</button>
+
+    <h2 id="result"></h2>
+</section>
+
+<script>
+
+// TYPEWRITER
+let text = "You are the most beautiful part of my life...";
+let i = 0;
+
+function type() {
+    if(i < text.length){
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 60);
+    }
+}
+
+// START
+function start() {
+    document.getElementById("music").play();
+    type();
+}
+
+// YES
+function yes() {
+    document.getElementById("result").innerHTML = "finally I Won ❤️✨";
+
+    for(let i=0;i<80;i++){
+        let c = document.createElement("div");
+        c.classList.add("confetti");
+        c.style.left = Math.random()*100 + "vw";
+        c.style.background = randomColor();
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+
+// NO
+function no() {
+    document.getElementById("result").innerHTML = "I’ll still wait for you ❤️";
+}
+
+// HEARTS
+setInterval(()=>{
+    let h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},400);
+
+// COLORS
+function randomColor(){
+    const colors=["#ff4f81","#ffcc00","#00ffcc","#66ff66","#ff6666"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+</script>
+
+</body>
+</html>
